@@ -13,7 +13,9 @@ U1 is the walking skeleton. It implements US1.1 (add a todo), US1.2 (see the sha
    - Leftover `*.tmp-*` files from an interrupted save are ignored and never read as the list (BR4.3).
 3. TodoDomain takes the loaded list as its in-memory list.
 4. HttpApi starts listening and serves `/api/*` and the page's static files.
-5. Log one startup line with host, port and the absolute data file path (BR5.2).
+5. If listening fails (for example the port is in use), exit with a non-zero code and a message naming the host and port.
+6. Log one startup line with host, port and the absolute data file path (BR5.2). When HOST is 127.0.0.1, the line adds "set HOST=0.0.0.0 to share on the network".
+7. On SIGINT or SIGTERM, stop accepting requests, let the change in progress finish its save, then exit. Queued changes not yet started get no answer, so none was promised.
 
 ### W2 — List todos (US1.2)
 
@@ -27,8 +29,8 @@ U1 is the walking skeleton. It implements US1.1 (add a todo), US1.2 (see the sha
 1. The person types text and presses Enter or Add.
 2. The page applies the text rule (BR6.2, mirroring BR1.1). On failure it shows the inline message, keeps the text, and sends nothing.
 3. The page sends `POST /api/todos { text }` with a 10-second timeout (BR6.4) and ignores repeat presses while waiting.
-4. HttpApi checks, in order: body size (BR2.1), then shape (BR2.2), then the text rule (BR1.1) (BR2.3).
-5. TodoDomain queues the change (BR3.1). On its turn it builds the new todo (BR1.2) on a copy of the list.
+4. HttpApi checks, in order: body size (BR2.1), then shape (BR2.2) (BR2.3).
+5. TodoDomain queues the change (BR3.1). On its turn it applies the text rule (BR1.1), the single owner of that rule, and either refuses with textInvalid or builds the new todo (BR1.2) on a copy of the list, returning `{ next, outcome }`.
 6. TodoStorage saves the new list through a temporary file and rename (BR4.3).
 7. If the save succeeded, TodoDomain swaps in the new list and HttpApi answers `201 Todo`. If it failed, the old list stays, HttpApi answers `500 SAVE_FAILED`, and the queue moves on (BR3.2).
 8. On 201 the page appends the todo, clears and refocuses the field, and announces "Todo added" (BR6.5). On an error it shows the message and keeps the text (BR6.2). On a timeout it reloads the list first (BR6.4).
@@ -74,12 +76,14 @@ stateDiagram-v2
   Loading --> LoadError: error or 10 s timeout
   LoadError --> Loading: Try again
   Empty --> Populated: todo added
+  Populated --> Loading: add timed out (reload)
+  Empty --> Loading: add timed out (reload)
 ```
 
 Text fallback for the three diagrams:
 - Service: Starting goes to Running when the configuration is valid and the file loaded or is absent. Otherwise it goes to Stopped.
 - Change: Queued goes to Applying, then to Refused, or to Saving. Saving ends as Committed or Failed.
-- List area: Loading goes to Empty, Populated or LoadError. LoadError goes back to Loading on "Try again". Empty becomes Populated when a todo is added.
+- List area: Loading goes to Empty, Populated or LoadError. LoadError goes back to Loading on "Try again". Empty becomes Populated when a todo is added. Empty or Populated go back to Loading when an add times out (BR6.4).
 
 ## Page parts built in U1
 
@@ -113,7 +117,7 @@ erDiagram
 - **Text:** trimmed, 1–200 Unicode characters (BR1.1).
 - **New todo:** not done, gets a UUID, appended at the end (BR1.2).
 - **List:** stored order (BR1.3).
-- **Request checks:** fixed order of size, then shape, then text (BR2.1–BR2.4).
+- **Request checks:** HttpApi checks size, then shape; TodoDomain alone checks text. Static files come only from the page folder (BR2.1–BR2.5).
 - **Changes:** one at a time, saved before success. A failed save keeps the old list (BR3.1, BR3.2).
 - **Startup:** a missing file gives an empty list, and a bad file stops startup (BR4.1, BR4.2, BR4.4).
 - **Saves:** temporary file, then rename (BR4.3).
@@ -122,6 +126,6 @@ erDiagram
 
 ## Assumptions & Open Questions
 
-- HOST defaults to 127.0.0.1, so a fresh checkout isn't exposed by accident. The team sets `HOST=0.0.0.0` to open it to the internal network (NFR4), and the README must say so. [assumption]
+- HOST defaults to 127.0.0.1, so a fresh checkout isn't exposed by accident. The team sets `HOST=0.0.0.0` to open it to the internal network (NFR4), and the README and the startup line say so (W1 step 6). [assumption]
 - AC1.6.1 needs a done todo. In U1 the test seeds one through the data file, because U1 has no complete action. [assumption]
 - AC1.2.4 (200 todos in 1 second) is checked in NFR Requirements and Build and Test. U1's design keeps listing in memory so it can meet that target. [assumption]

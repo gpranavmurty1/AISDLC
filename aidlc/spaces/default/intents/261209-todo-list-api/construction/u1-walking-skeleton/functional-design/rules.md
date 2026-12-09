@@ -61,18 +61,40 @@ rules:
     category: policy
     applies_to: Every API request
     trigger: Request received
-    logic: Route and method, then BR2.1 size, then BR2.2 shape, then BR1.1 text rule, then the domain operation.
+    logic: >
+      HttpApi checks route and method, then BR2.1 size, then BR2.2 shape, and nothing else. TodoDomain
+      is the single owner of the text rule (BR1.1) and returns C2's textInvalid outcome. Inside the
+      domain, an operation on an existing todo checks in this order: the todo exists (notFound), then
+      it is not done (todoDone, where the operation forbids done todos), then the text rule
+      (textInvalid). So a PATCH with bad text on an unknown id answers 404, and on a done todo 409.
     violation: The first failing check decides the error
-    source: NFR5, Contract Design R-03
+    source: NFR5, Contract Design R-03, Functional Design review 1 (Major)
 
   - id: BR2.4
     statement: Unknown API routes and wrong methods answer in the error shape.
     category: policy
     applies_to: Requests under /api
     trigger: No matching route or method
-    logic: Unknown path gives NOT_FOUND 404; known path with an unsupported method gives 405 with code BAD_REQUEST and an Allow header.
+    logic: >
+      Unknown path gives NOT_FOUND 404; known path with an unsupported method gives 405 with code
+      BAD_REQUEST and an Allow header. U1 adds the 405 response to C1 for every /api path as an
+      additive change (no new error code). Paths outside /api are served only from the page folder
+      (BR2.5).
     violation: As stated
     source: NFR5, Contract Design R-03
+
+  - id: BR2.5
+    statement: Static page files are served only from the page folder; /api is reserved.
+    category: constraint
+    applies_to: Requests outside /api
+    trigger: GET for a non-/api path
+    logic: >
+      Serve "/" as index.html and other paths from the built page folder only. Decode the path,
+      resolve it inside that folder, and refuse with 404 any path that resolves outside it (".." or
+      encoded variants) or doesn't exist. Only GET and HEAD are allowed. A path starting with /api
+      never falls through to static files.
+    violation: 404 plain response
+    source: NFR5, ADR-004
 
   - id: BR3.1
     statement: Changes are applied one at a time in arrival order; the last change wins.
@@ -80,10 +102,15 @@ rules:
     applies_to: Every change (create in U1; complete, edit, delete in U2)
     trigger: A change is submitted
     logic: >
-      Queue the change. When its turn comes, run it on a copy of the current list; the change
-      returns either a refusal or the new list plus its result. Only one change runs at a time.
+      Queue the change. When its turn comes, run it on a copy of the current list. Refining C2
+      additively (U1 owns C2), the change function's type is
+      `(list: Todo[]) => ChangeResult`, where ChangeResult is either `{ refused: Outcome }`
+      (notFound, todoDone or textInvalid; nothing saved) or `{ next: Todo[], outcome: Outcome }`
+      (outcome is ok). The queue saves `next` and resolves with `outcome`, or with saveFailed.
+      `enqueue` still returns `Promise<Outcome>`, so HttpApi's mapping is unchanged. Only one
+      change runs at a time.
     violation: n/a
-    source: FR8.1, ADR-002
+    source: FR8.1, ADR-002, Functional Design review 1 (Major)
 
   - id: BR3.2
     statement: Success is reported only after the new list is saved; a failed save keeps the old list.
@@ -120,7 +147,7 @@ rules:
     category: constraint
     applies_to: Every save
     trigger: BR3.2 save
-    logic: Write the whole list to "<file>.tmp-<random>", flush it to disk, then rename over "<file>". On error, remove the temp file and report the failure.
+    logic: Write the whole list to "<file>.tmp-<random>", flush it to disk, rename over "<file>", then flush the folder (best effort where the platform allows). On error, remove the temp file and report the failure.
     violation: Save failure reported to BR3.2
     source: FR6.2, ADR-003
 
@@ -215,8 +242,9 @@ rules:
 | BR1.3 | List all in stored order | FR2.1, FR2.2 |
 | BR2.1 | Body over 10 KB refused (413) | NFR5 |
 | BR2.2 | Malformed or missing text (400) | NFR5 |
-| BR2.3 | Fixed order of checks | NFR5 |
+| BR2.3 | Fixed order of checks; domain owns text rule | NFR5 |
 | BR2.4 | Unknown route 404, wrong method 405 | NFR5 |
+| BR2.5 | Static files only from the page folder | NFR5 |
 | BR3.1 | One change at a time; last wins | FR8.1 |
 | BR3.2 | Save before success; failed save keeps old list | FR6.1, FR6.5 |
 | BR4.1 | No file: empty list | FR6.3 |

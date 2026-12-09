@@ -10191,3 +10191,390 @@
 **Run floor**: WORKFLOW_STARTED:2026-12-09T06:55:32Z#1
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-12-09T15:24:30Z
+**Event**: UNIT_STARTED
+**Stage**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Run floor**: WORKFLOW_STARTED:2026-12-09T06:55:32Z#1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:24:34Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md
+**Context**: construction > u1-walking-skeleton > infrastructure-design > infrastructure-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-09T15:24:35Z
+**Event**: DECISION_RECORDED
+**Stage**: infrastructure-design
+**Decision**: Q1 where verify runs; Q2 how the service is kept running
+**Options**: Q1 A/B/X; Q2 A/B/C/X
+**Unit**: u1-walking-skeleton
+**Question Id**: ae23e057
+**Question Type**: stage-question
+**Question Chat**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question Shows**: sha256:b4b24a70e4697651ace89352e26f0862a25386dfdfa1fd8c826336c56d9e141f
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T15:24:50Z
+**Event**: HUMAN_TURN
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Origin**: person
+**Source**: picker
+**Picked**: ["GitHub Actions","npm start"]
+**Message Id**: f0172096
+**Open Questions**: d9a1c6c0, 45dd92aa, f8737e84, ae23e057
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md","entries":{"Q1":"d8daa7a38240cb08","Q2":"06b74f7706446b66"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:24:51Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: Where should the merge check (npm run verify) run?
+**Reply**: GitHub Actions
+**Options**: ["GitHub Actions","Locally only"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:24:51Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: How should the service be kept running on the internal machine?
+**Reply**: npm start
+**Options**: ["npm start","pm2","Docker"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-09T15:24:53Z
+**Event**: QUESTION_ANSWERED
+**Stage**: infrastructure-design
+**Details**: Q1 A GitHub Actions on pull requests and pushes to main; Q2 A npm start with optional systemd unit in README
+**Unit**: u1-walking-skeleton
+**Person Reply**: GitHub Actions\nnpm start
+**Message Id**: f0172096
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:24:54Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md
+**Context**: construction > u1-walking-skeleton > infrastructure-design > infrastructure-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-09T15:25:00Z
+**Event**: DECISION_RECORDED
+**Stage**: infrastructure-design
+**Decision**: Does this all look correct?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md
+**Unit**: u1-walking-skeleton
+**Question Id**: eb0aa5fb
+**Question Type**: summary-confirmation
+**Question Chat**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question Shows**: sha256:8eafe23c2d4e9e502a547eb34466808049271c3077956d8fbc68ee71479bcbbd
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T15:25:39Z
+**Event**: HUMAN_TURN
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Origin**: person
+**Source**: picker
+**Picked**: ["Looks correct"]
+**Message Id**: d0c64b2e
+**Open Questions**: d9a1c6c0, 45dd92aa, f8737e84, ae23e057, eb0aa5fb
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md","entries":{"Q1":"d8daa7a38240cb08","Q2":"06b74f7706446b66","Consolidated Summary Confirmation":"180cd83cf6e83ad3"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:25:39Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: Summary for U1's infrastructure:\n- GitHub Actions runs npm ci and npm run verify on Node.js 22 for every pull request and push to main; a failing run blocks the merge\n- The service runs with npm start on the internal machine; README offers an optional systemd unit for auto-restart\n- No cloud, container, database or CI secrets; rollback = check out previous main and restart; monitoring = JSON logs, no alerts\n\nDoes this all look correct?
+**Reply**: Looks correct
+**Options**: ["Looks correct","Request changes"]
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:25:42Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md
+**Context**: construction > u1-walking-skeleton > infrastructure-design > infrastructure-design-questions.md
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-09T15:25:43Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: infrastructure-design
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md
+**Questions SHA-256**: 49b7c1f2f064f729613beacab0a99802c1ba14f439ebd02acd9f377a4a9c9804
+**Hash Scope**: confirmed-content-v2
+**Unit**: u1-walking-skeleton
+**Message Id**: d0c64b2e
+**Person Reply**: Looks correct
+**Summary Authorization Id**: 91aac98366cf0fa2135c54c90919d33148c69d1eafe5f1c0778c78b9ff1b627e
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:25:56Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-specification.md
+**Context**: construction > u1-walking-skeleton > infrastructure-design > infrastructure-specification.md
+**Summary Authorization Id**: 91aac98366cf0fa2135c54c90919d33148c69d1eafe5f1c0778c78b9ff1b627e
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:26:03Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/monitoring-design.md
+**Context**: construction > u1-walking-skeleton > infrastructure-design > monitoring-design.md
+**Summary Authorization Id**: 91aac98366cf0fa2135c54c90919d33148c69d1eafe5f1c0778c78b9ff1b627e
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:26:12Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/cicd-pipeline.md
+**Context**: construction > u1-walking-skeleton > infrastructure-design > cicd-pipeline.md
+**Summary Authorization Id**: 91aac98366cf0fa2135c54c90919d33148c69d1eafe5f1c0778c78b9ff1b627e
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:26:29Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/traceability.json
+**Context**: construction > u1-walking-skeleton > infrastructure-design > traceability.json
+**Summary Authorization Id**: 91aac98366cf0fa2135c54c90919d33148c69d1eafe5f1c0778c78b9ff1b627e
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:26:30Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/memory.md
+**Context**: construction > u1-walking-skeleton > infrastructure-design > memory.md
+**Summary Authorization Id**: 91aac98366cf0fa2135c54c90919d33148c69d1eafe5f1c0778c78b9ff1b627e
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6211dd7c
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6211dd7c
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 56
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: e3762a40
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: e3762a40
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/monitoring-design.md
+**Duration ms**: 55
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0f2950ac
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0f2950ac
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 55
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6702ea26
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6702ea26
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/traceability.json
+**Duration ms**: 55
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: a049c5ee
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: a049c5ee
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 54
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: b52a89a4
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: b52a89a4
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/traceability.json
+**Duration ms**: 57
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-09T15:26:32Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u1-walking-skeleton
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:025c50c3738dd2ff7c449a06af3713a4c68aea3a71d38720df29adbd0d3981e8
+**Request Id**: review:d1f8344af304da43bf64193ba9849699
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u1-walking-skeleton/bc986883b559a8a0/1.d1f8344af304da43bf64193ba9849699.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:26:36Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-09T15:26:44Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T15:26:51Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: adfcbc133d09bcddf
+**Message**: push to git once review is completed
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T15:26:57Z
+**Event**: HUMAN_TURN
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Origin**: person
+**Source**: typed
+**Message Id**: 36c3d556
+**Open Questions**: d9a1c6c0, 45dd92aa, f8737e84, ae23e057
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/infrastructure-design/infrastructure-design-questions.md","entries":{"Q1":"d8daa7a38240cb08","Q2":"06b74f7706446b66","Consolidated Summary Confirmation":"180cd83cf6e83ad3"}}
+
+---

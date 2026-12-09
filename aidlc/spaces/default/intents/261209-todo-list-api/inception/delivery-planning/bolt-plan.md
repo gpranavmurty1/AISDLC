@@ -20,7 +20,7 @@ Way of working (team.md):
 - **Definition of Done:**
   - Acceptance criteria AC1.1.x, AC1.2.x and AC1.6.x pass.
   - `npm run verify` exists and passes: lint, typecheck, and Vitest with at least 80% line coverage. It includes the end-to-end restart test through the page and the API.
-  - First run, an unreadable file, and a failed save behave as FR6.3–FR6.5 require.
+  - First run, an unreadable file, and a failed save behave as FR6.3–FR6.5 in `inception/requirements-analysis/requirements.md` require.
   - The startup log line shows host, port and data file.
   - You approve the skeleton checkpoint before Bolt 2 starts.
 - **Confidence hypothesis:** A todo added through the page is never lost. It survives a normal restart, a crash mid-save keeps the previous list, and a failed save is refused rather than silently dropped. This addresses the team's biggest worry [Q3].

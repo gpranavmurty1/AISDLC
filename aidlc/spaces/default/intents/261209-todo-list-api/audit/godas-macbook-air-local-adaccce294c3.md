@@ -8676,3 +8676,492 @@
 **Run floor**: WORKFLOW_STARTED:2026-12-09T06:55:32Z#1
 
 ---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T14:43:26Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/nfr-requirements-questions.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > nfr-requirements-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-09T14:43:28Z
+**Event**: DECISION_RECORDED
+**Stage**: nfr-requirements
+**Decision**: Q1 Node version; Q2 HTTP handling; Q3 log format; Q4 speed check
+**Options**: Q1 A/B/C/X; Q2 A/B/C/X; Q3 A/B/X; Q4 A/B/C/X
+**Unit**: u1-walking-skeleton
+**Question Id**: 45dd92aa
+**Question Type**: stage-question
+**Question Chat**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question Shows**: sha256:4d202ad9ecee8c4c74c157495eab61afa50413ab4e8297eb5963e5d6b935e41e
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T15:16:22Z
+**Event**: HUMAN_TURN
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Origin**: person
+**Source**: picker
+**Picked**: ["Node.js 22 LTS","Built-in node:http","JSON lines","Vitest + one manual"]
+**Message Id**: 9b2e0812
+**Open Questions**: d9a1c6c0, 45dd92aa
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/nfr-requirements-questions.md","entries":{"Q1":"b3670277c0269dad","Q2":"633ae470e099dd23","Q3":"476ef043f2aac6ac","Q4":"18a9fcb37f66c068"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:16:22Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: Which Node.js version should the service target?
+**Reply**: Node.js 22 LTS
+**Options**: ["Node.js 22 LTS","Node.js 20 LTS","No minimum"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:16:22Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: How should the service handle HTTP?
+**Reply**: Built-in node:http
+**Options**: ["Built-in node:http","Fastify","Express"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:16:22Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: What format should log lines use?
+**Reply**: JSON lines
+**Options**: ["JSON lines","Plain text"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:16:22Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: How should the 1-second speed target be checked?
+**Reply**: Vitest + one manual
+**Options**: ["Vitest + one manual","By hand only","Load-test tool"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-09T15:16:25Z
+**Event**: QUESTION_ANSWERED
+**Stage**: nfr-requirements
+**Details**: Q1 A Node.js 22 LTS; Q2 A built-in node:http; Q3 A JSON lines; Q4 A Vitest test with 200 todos within 200 ms plus one manual page check
+**Unit**: u1-walking-skeleton
+**Person Reply**: retry\npush to git once review is completed\nNode.js 22 LTS\nBuilt-in node:http\nJSON lines\nVitest + one manual
+**Message Id**: 9b2e0812
+**Message Ids**: a1f8c262,e287d334,9b2e0812
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-09T15:16:33Z
+**Event**: DECISION_RECORDED
+**Stage**: nfr-requirements
+**Decision**: Does this all look correct?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/nfr-requirements-questions.md
+**Unit**: u1-walking-skeleton
+**Question Id**: a6077923
+**Question Type**: summary-confirmation
+**Question Chat**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question Shows**: sha256:e5d8d3b4a8ae0bef4bd82250dcac1dabe326aa71888af6ca37d05c6fc4a255d3
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T15:16:44Z
+**Event**: HUMAN_TURN
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Origin**: person
+**Source**: picker
+**Picked**: ["Looks correct"]
+**Message Id**: 9fca6b19
+**Open Questions**: d9a1c6c0, 45dd92aa, a6077923
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/nfr-requirements-questions.md","entries":{"Q1":"b3670277c0269dad","Q2":"633ae470e099dd23","Q3":"476ef043f2aac6ac","Q4":"18a9fcb37f66c068","Consolidated Summary Confirmation":"6b23c6dfed8f6ce2"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T15:16:44Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: Summary for U1's quality requirements:\n- Node.js 22 LTS minimum\n- Built-in node:http, no web framework or runtime dependencies\n- JSON log lines on standard output; todo text never logged\n- Vitest test: 200 todos, list and create each within 200 ms; page's 1-second target checked by hand once\n- Carried in: no sign-in (accepted risk), service checks all input, no accepted change lost, 80% coverage, current Chrome/Edge/Firefox/Safari\n\nDoes this all look correct?
+**Reply**: Looks correct
+**Options**: ["Looks correct","Request changes"]
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:16:46Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/nfr-requirements-questions.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > nfr-requirements-questions.md
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-09T15:16:48Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: nfr-requirements
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/nfr-requirements-questions.md
+**Questions SHA-256**: 2ec52264e979436512628ed5caa730f3c07f3f1599f124018a21d3d2522e50c5
+**Hash Scope**: confirmed-content-v2
+**Unit**: u1-walking-skeleton
+**Message Id**: 9fca6b19
+**Person Reply**: Looks correct
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:16:57Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/performance-requirements.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > performance-requirements.md
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:17:08Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/security-requirements.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > security-requirements.md
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:17:12Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/scalability-requirements.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > scalability-requirements.md
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:17:19Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/reliability-requirements.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > reliability-requirements.md
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:17:25Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/observability-requirements.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > observability-requirements.md
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:17:33Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/tech-stack-decisions.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > tech-stack-decisions.md
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: a1437f41
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_PASSED
+**Fire id**: a1437f41
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/performance-requirements.md
+**Duration ms**: 63
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8b36408b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8b36408b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/security-requirements.md
+**Duration ms**: 53
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8f887d4a
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8f887d4a
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/scalability-requirements.md
+**Duration ms**: 54
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: bb8c6042
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_PASSED
+**Fire id**: bb8c6042
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/reliability-requirements.md
+**Duration ms**: 54
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7ac9f7e3
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7ac9f7e3
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/observability-requirements.md
+**Duration ms**: 54
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: b0f80436
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/tech-stack-decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: b0f80436
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/tech-stack-decisions.md
+**Duration ms**: 54
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6b9d3647
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6b9d3647
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/traceability.json
+**Duration ms**: 53
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: a4948f2e
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: a4948f2e
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/performance-requirements.md
+**Duration ms**: 54
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: f79908aa
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: f79908aa
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Unit**: u1-walking-skeleton
+**Output path**: aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/traceability.json
+**Duration ms**: 60
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-09T15:17:47Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log review --stage nfr-requirements --unit u1-walking-skeleton --reviewer aidlc-architecture-reviewer-agent --iteration 1 --project-dir <project-dir>
+**Error**: Cannot start review for "nfr-requirements": this stage's output document <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/traceability.json has no recorded write. Save the document again, so its write descends from the current confirmation, then continue.\n{"kind":"ask","ask_type":"guard-recovery","response_route":"execute-remedy","question":"NFR Requirements for u1-walking-skeleton can't go ahead as things stand: which way would you like to go on?","stage":"nfr-requirements","unit":"u1-walking-skeleton","reason_codes":["SUMMARY_ARTIFACT_UNAUTHORIZED"],"remedies":[{"op":"redo-unit-step","action":"Redo \"nfr-requirements\" for unit \"u1-walking-skeleton\" only: continue with /aidlc and do that step again for unit \"u1-walking-skeleton\". The other units keep their finished work, reviews, Plan Approvals and checkpoint approvals.","requiresHuman":false,"executableNow":true,"interaction":"external-work"}],"agent_work":true}
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:17:53Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/traceability.json
+**Context**: construction > u1-walking-skeleton > nfr-requirements > traceability.json
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:17:55Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/tech-stack-decisions.md
+**Context**: construction > u1-walking-skeleton > nfr-requirements > tech-stack-decisions.md
+**Summary Authorization Id**: 07d955cbd3ce3012de068523299058b865905e0d790fd31d679ae72c2185b63d
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-09T15:17:56Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u1-walking-skeleton
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:d35b1de18696bc79241497cdac03bb2331d393fa344d8a187f7045e974b56c9f
+**Request Id**: review:eea7b1642e97e5ac7ef4817155439b03
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u1-walking-skeleton/bc986883b559a8a0/1.eea7b1642e97e5ac7ef4817155439b03.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:18:00Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261209-todo-list-api/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-09T15:18:11Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T15:18:11Z
+**Event**: HUMAN_TURN
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Origin**: person
+**Source**: typed
+**Message Id**: 82857318
+**Open Questions**: d9a1c6c0, 45dd92aa
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261209-todo-list-api/construction/u1-walking-skeleton/nfr-requirements/nfr-requirements-questions.md","entries":{"Q1":"b3670277c0269dad","Q2":"633ae470e099dd23","Q3":"476ef043f2aac6ac","Q4":"18a9fcb37f66c068","Consolidated Summary Confirmation":"6b23c6dfed8f6ce2"}}
+
+---

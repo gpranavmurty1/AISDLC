@@ -8,7 +8,9 @@ This design implements `construction/u1-walking-skeleton/nfr-design/observabilit
 |---|---|---|---|
 | Server errors | Count of `request` lines with `status` ≥ 500 (`jq 'select(.event=="request" and .status>=500)'`) | Any is worth a look | Failed saves mean someone's change was refused (NFR6.3) |
 | Slow requests | `request` lines with `durationMs` above 200 | Investigate if frequent | NFR1.1, NFR1.2 budget |
-| Startup failures | `error` lines with `operation: "startup"` | Any | Bad data file or port in use (NFR6.4, NFR6.7) |
+| Startup failures | `error` lines with `operation: "startup"` followed by the process exiting (no `startup` info line after them) | Any | Bad data file or port in use (NFR6.4, NFR6.7). A stale-lock reclaim also logs an `error` but is followed by a normal `startup` line, so it is not counted |
+| Other errors | `error` lines outside startup (NFR7.3) | Any is worth a look | Unexpected exceptions caught by the top-level handler |
+| Shutdowns | `shutdown` lines with `signal` (NFR7.4) | — | Shows whether a stop was asked for or a crash happened (no shutdown line before the next startup) |
 
 ## Alerts
 

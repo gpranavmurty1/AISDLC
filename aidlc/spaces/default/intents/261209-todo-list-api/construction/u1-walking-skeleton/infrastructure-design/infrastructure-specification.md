@@ -7,7 +7,7 @@ This specification turns the NFR design in `construction/u1-walking-skeleton/nfr
 | Facet | Choice | Rationale |
 |---|---|---|
 | Compute model | One Node.js 22 process started with `npm start` (`node dist/main.js`) on a developer laptop or one internal machine [Q2] | Team Deployment practice; NFR2.4 single process |
-| Process supervision | None by default. The README offers an optional systemd unit (`Restart=on-failure`, `KillSignal=SIGTERM`, `TimeoutStopSec=10`) [Q2] | Keeps the default simple; the 10 s stop timeout covers the 5 s save grace (NFR6.6) |
+| Process supervision | None by default. The repo ships an optional `deploy/todo.service` systemd unit, explained in the README: `WorkingDirectory=` set to the checkout, `ExecStart=/usr/bin/env node dist/main.js`, `Environment=HOST=0.0.0.0`, `Restart=on-failure`, `KillSignal=SIGTERM`, `TimeoutStopSec=10` [Q2] | Keeps the default simple; the 10 s stop timeout covers the 5 s save grace (NFR6.6) |
 | Networking | Listens on `HOST:PORT`, default `127.0.0.1:3000`. Setting `HOST=0.0.0.0` exposes it on the internal network. Plain HTTP, no TLS, no proxy | NFR4.1, NFR4.2; internal network only, accepted risk NFR4.3 |
 | Storage | Local disk: `TODO_DATA_FILE` (default `./data/todos.json`) plus `.lock` and temp files in the same folder. Files are mode `0600`, and the folder is created on start | NFR6.2, NFR2.4, NFR5.7 |
 | Environments | One: wherever it runs. No staging or production split until a hosted target is named (`team.md`) | Team Deployment practice |

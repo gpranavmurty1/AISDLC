@@ -19,6 +19,8 @@ Triggers: `pull_request` targeting `main`, and `push` to `main`. One job on `ubu
 | Build | `tsc -p tsconfig.build.json` and `tsc -p src/web/tsconfig.json` | Builds `dist/` and `dist/web/` |
 | Restart check | `node scripts/restart-check.mjs` | Starts the built service on a temp data file and a free port, creates a todo, stops it with SIGTERM, starts it again, and asserts the todo is listed (NFR6.5) |
 
+The perf test is excluded from the coverage run (`vitest run --coverage --exclude src/api/perf.test.ts`) and runs on its own afterwards (`vitest run src/api/perf.test.ts`), so coverage instrumentation doesn't slow it. Its median-of-20 against 200 ms leaves about 20 times headroom on a CI runner. If it fails, the run is investigated rather than re-run blindly. The threshold is never raised to make a run pass.
+
 5. `npm audit --audit-level=high` is advisory: it runs with `continue-on-error: true` and does not block.
 
 The merge rule: the `verify` check is required on `main` through branch protection, which the repository owner sets in GitHub settings. Squash-merge is used, per `team.md`.

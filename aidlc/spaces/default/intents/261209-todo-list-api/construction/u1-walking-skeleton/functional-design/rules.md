@@ -206,7 +206,7 @@ rules:
     source: FR7.2, Units Generation R-01
 ```
 
-## Rules summary
+## Rules Summary
 
 | Rule | Short statement | Source |
 |---|---|---|

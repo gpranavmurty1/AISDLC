@@ -60,4 +60,4 @@ entities:
 
 ## Summary
 
-There is one business entity, the **Todo**. The **TodoList** is its container: the shape held in memory and written to the data file as `{ "version": 1, "todos": [...] }`. Ids are UUIDs, and text is 1–200 Unicode characters after trimming. The `done` flag starts false; U2 is the Unit that sets it. Order is the order todos were added.
+U1 has one business entity, the **Todo**. The **TodoList** is its container: the shape held in memory and written to the data file as `{ "version": 1, "todos": [...] }`. Ids are UUIDs, and text is 1–200 Unicode characters after trimming. The `done` flag starts false; U2 is the Unit that sets it. Order is the order todos were added.

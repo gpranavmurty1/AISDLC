@@ -76,7 +76,7 @@ stateDiagram-v2
   Empty --> Populated: todo added
 ```
 
-Text fallback:
+Text fallback for the three diagrams:
 - Service: Starting goes to Running when the configuration is valid and the file loaded or is absent. Otherwise it goes to Stopped.
 - Change: Queued goes to Applying, then to Refused, or to Saving. Saving ends as Committed or Failed.
 - List area: Loading goes to Empty, Populated or LoadError. LoadError goes back to Loading on "Try again". Empty becomes Populated when a todo is added.

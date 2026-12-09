@@ -10,6 +10,10 @@ Derived from NFR1 and NFR2 in `inception/requirements-analysis/requirements.md`,
 | NFR1.4 | A new todo appears on the page after pressing Add | Within 1 second | Manual check together with NFR1.3 |
 | NFR2.1 | List size | At least 200 todos on one page, with no paging | Vitest test with 200 todos; page renders them all |
 
+## Timing test stability
+
+To keep NFR1.1 and NFR1.2 from flaking, the test warms up with one call, then times 20 calls and asserts on the median (at most 200 ms). It runs in its own Vitest file inside `npm run verify`. A failure is real: the median has about 20 times headroom on a normal machine.
+
 ## Budget and design levers
 
 - Reads come from memory and never wait for the change queue (BR1.3), so listing cost does not depend on disk speed.

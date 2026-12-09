@@ -1,0 +1,12 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": ["US1.1", "US1.2", "US1.3", "US1.4", "US1.5", "US1.6"],
+  "coverage": [
+    { "id": "US1.1", "status": "OK", "target": "WebUi, HttpApi, TodoDomain, Todo" },
+    { "id": "US1.2", "status": "OK", "target": "WebUi, HttpApi, TodoDomain, Todo" },
+    { "id": "US1.3", "status": "OK", "target": "WebUi, HttpApi, TodoDomain, Todo" },
+    { "id": "US1.4", "status": "OK", "target": "WebUi, HttpApi, TodoDomain, Todo" },
+    { "id": "US1.5", "status": "OK", "target": "WebUi, HttpApi, TodoDomain, Todo" },
+    { "id": "US1.6", "status": "OK", "target": "TodoDomain, TodoStorage" }
+  ]
+}

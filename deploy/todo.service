@@ -1,0 +1,19 @@
+# Optional systemd unit for the team todo list. See "Run it under systemd" in README.md.
+# Before installing it, set WorkingDirectory to the checkout and User to the account that owns it.
+[Unit]
+Description=Team todo list
+After=network.target
+
+[Service]
+User=todo
+WorkingDirectory=/opt/team-todos
+ExecStart=/usr/bin/env node dist/main.js
+# There is no sign-in: anyone who can reach this address can change the list.
+Environment=HOST=0.0.0.0
+Restart=on-failure
+KillSignal=SIGTERM
+# Longer than the 5 seconds the service gives a save in progress.
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

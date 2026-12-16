@@ -11,29 +11,29 @@ Sources: the functional design (`construction/u1-walking-skeleton/functional-des
 ## Steps
 
 - [x] **Step 1 — Project structure and production configuration (all stories).** `package.json` with `"type": "module"`, `engines.node >=22`, and scripts `build`, `start`, `test`, `lint`, `verify`. Dev dependencies only: `typescript`, `vitest`, `@vitest/coverage-v8`, `happy-dom`, `eslint`, `typescript-eslint`, `@eslint/js`, `prettier`, `@types/node`. Also `tsconfig.json` (strict, NodeNext, ES2022), `tsconfig.build.json` (service, writes to `dist/`), `src/web/tsconfig.json` (DOM, ES2022, writes to `dist/web/`), `eslint.config.js`, `.prettierrc`, and `.gitignore` additions (`node_modules/`, `dist/`, `coverage/`, `data/`). Then run `npm install`.
-- [ ] **Step 2 — Test runner bootstrap.** `vitest.config.ts`: node environment by default, `happy-dom` for `src/web/**`, and v8 coverage with `thresholds.lines = 80` over `src/**`. Excluded from coverage: the perf test, `src/main.ts` and `src/web/main.ts`; both entry points are wiring that the restart check and the page tests exercise. Record the unit-scoped command in `unit-test-instructions.md`, and check that it runs.
-- [ ] **Step 3 — Data model: implement (US1.1, US1.6).** `src/domain/todo.ts`:
+- [x] **Step 2 — Test runner bootstrap.** `vitest.config.ts`: node environment by default, `happy-dom` for `src/web/**`, and v8 coverage with `thresholds.lines = 80` over `src/**`. Excluded from coverage: the perf test, `src/main.ts` and `src/web/main.ts`; both entry points are wiring that the restart check and the page tests exercise. Record the unit-scoped command in `unit-test-instructions.md`, and check that it runs.
+- [x] **Step 3 — Data model: implement (US1.1, US1.6).** `src/domain/todo.ts`:
   - The `Todo` type with `id` (string UUID), `text` (string), `done` (boolean) and `createdAt` (ISO string). These come from entities.md Todo, C2.
   - The `TodoFile` type `{ version: 1, todos: Todo[] }` (entities.md TodoList).
   - `normaliseText()`, which trims and counts code points (BR1.1).
   - `isValidTodoFile()` (BR4.4).
   - The `Outcome` union `ok | textInvalid | notFound | todoDone | saveFailed` and `ChangeResult` (C2, BR3.1).
-- [ ] **Step 4 — Data model: tests.** `src/domain/todo.test.ts`, about 7 tests: trimming, the empty-text message, 200 versus 201 code points, an emoji counted as one character, and file validation for a good file, a duplicate id, the wrong version and a bad field.
-- [ ] **Step 5 — Storage: implement (US1.6).** `src/storage/fileStore.ts`:
+- [x] **Step 4 — Data model: tests.** `src/domain/todo.test.ts`, about 7 tests: trimming, the empty-text message, 200 versus 201 code points, an emoji counted as one character, and file validation for a good file, a duplicate id, the wrong version and a bad field.
+- [x] **Step 5 — Storage: implement (US1.6).** `src/storage/fileStore.ts`:
   - `load()`: a missing file gives an empty list. A bad file throws `StartupError` naming the file and never writes (BR4.1, BR4.2).
   - `save()`: same-folder temp file with mode 0600, `sync`, `rename`, folder `fsync` (best effort), and temp-file cleanup on error (BR4.3).
   - `removeStrayTempFiles()`.
   - `src/storage/lock.ts`: `acquireLock()` with the `wx` flag and a pid; stale-lock reclaim through `process.kill(pid, 0)`; refusal when another live copy holds it; `releaseLock()` (scalability-design.md).
-- [ ] **Step 6 — Storage: tests.** `src/storage/fileStore.test.ts` and `lock.test.ts`, about 10 tests in temp folders:
+- [x] **Step 6 — Storage: tests.** `src/storage/fileStore.test.ts` and `lock.test.ts`, about 10 tests in temp folders:
   - Load: missing file, valid file, non-JSON (file untouched), invalid shape.
   - Save: save then reload; a failed rename leaves the old file and no temp file; stray temp files are removed.
   - Lock: acquire and release, refused while another live pid holds it, stale pid reclaimed.
-- [ ] **Step 7 — Business logic: implement (US1.1, US1.2).** `src/domain/todoDomain.ts`:
+- [x] **Step 7 — Business logic: implement (US1.1, US1.2).** `src/domain/todoDomain.ts`:
   - `list()` returns the in-memory array (BR1.3).
   - `enqueue(change)` is a promise chain with a limit of 100 waiting changes. It runs each change on the current list, saves `next`, and swaps it in only after the save resolves; a failure resolves `saveFailed` and the chain continues (BR3.1, BR3.2).
   - `create(text)` checks the text rule, then builds a Todo with `crypto.randomUUID()`, `done: false` and `createdAt` now, and appends it (BR1.1, BR1.2).
   - `close()` refuses changes that have not started and waits for the current one, up to 5 s (NFR6.6).
-- [ ] **Step 8 — Business logic: tests.** `src/domain/todoDomain.test.ts`, about 8 tests with a fake store:
+- [x] **Step 8 — Business logic: tests.** `src/domain/todoDomain.test.ts`, about 8 tests with a fake store:
   - Create succeeds and appends.
   - Text refused with nothing saved.
   - Save failure keeps the old list and the next change still runs.
@@ -41,24 +41,24 @@ Sources: the functional design (`construction/u1-walking-skeleton/functional-des
   - The 101st waiting change is refused.
   - List doesn't wait for a slow save.
   - Close waits for the change in progress.
-- [ ] **Step 9 — API: implement (US1.1, US1.2).**
+- [x] **Step 9 — API: implement (US1.1, US1.2).**
   - `src/api/server.ts`: a `node:http` server with `headersTimeout` 10 s and `requestTimeout` 30 s, a top-level try/catch that answers 500 INTERNAL, the request id and `X-Request-Id`, and the request log line.
   - `src/api/router.ts`: `/api/todos` GET and POST; unknown `/api` paths answer 404 NOT_FOUND; a wrong method answers 405 with `Allow` (BR2.4).
   - `src/api/body.ts`: the 10,240-byte limit (Content-Length and streamed), 413 with `Connection: close`, JSON media type with parameters allowed, guarded parse, and the shape check (BR2.1, BR2.2).
   - `src/api/origin.ts`: changes must carry an Origin that matches Host, or `Sec-Fetch-Site: same-origin`, else 403 (security-design.md).
   - `src/api/static.ts`: query string stripped, `/` mapped to `index.html`, decode failure or NUL answers 404, containment check, known file types only, `no-cache` and ETag (BR2.5).
   - `src/api/errors.ts`: maps each Outcome to C1 codes and statuses, and adds the security headers (CSP, nosniff, Referrer-Policy).
-- [ ] **Step 10 — API: tests.** `src/api/api.test.ts`, about 14 tests against a real server on port 0 with a temp data file:
+- [x] **Step 10 — API: tests.** `src/api/api.test.ts`, about 14 tests against a real server on port 0 with a temp data file:
   - Requests: list empty; create 201 then list; text too long 400 TEXT_INVALID; empty text; 11 KB body 413, sent with Content-Length and chunked; malformed JSON 400; missing text 400.
   - Routes and origin: unknown route 404; wrong method 405 with Allow; cross-site POST 403.
   - Static and safety: `/` serves the page; `/%`, `/%00` and `/../package.json` answer 404; the security headers are present; a forced save failure gives 500 SAVE_FAILED with no path leaked.
   - `src/api/perf.test.ts`: 200 seeded todos, median of 20 calls at most 200 ms for both list and create (NFR1.1, NFR1.2).
-- [ ] **Step 11 — Config, logging and entry point: implement (US1.6).**
+- [x] **Step 11 — Config, logging and entry point: implement (US1.6).**
   - `src/config.ts`: HOST, PORT and TODO_DATA_FILE with defaults, and PORT validation (BR5.1).
   - `src/log.ts`: JSON lines with allow-listed fields only (NFR7).
   - `src/main.ts`: the startup order from reliability-design.md (config, then folder, then lock, then stray temp files and load, then listen, then the startup log with a hint); listen errors; SIGINT and SIGTERM shutdown with lock release; `uncaughtException` handling.
-- [ ] **Step 12 — Config and logging: tests.** `src/config.test.ts` and `src/log.test.ts`, about 7 tests: defaults, overrides, a bad PORT, JSON line shape, the hint on loopback, and todo text never logged.
-- [ ] **Step 13 — Frontend: implement (US1.1, US1.2).**
+- [x] **Step 12 — Config and logging: tests.** `src/config.test.ts` and `src/log.test.ts`, about 7 tests: defaults, overrides, a bad PORT, JSON line shape, the hint on loopback, and todo text never logged.
+- [x] **Step 13 — Frontend: implement (US1.1, US1.2).**
   - `src/web/index.html`: `lang="en"`, h1 "Team Todos", a labelled "New todo" field with an Add button, `ul aria-label="Todos"`, a polite status region, and an alert region. No inline script or style; `data-testid` on interactive elements.
   - `src/web/styles.css`: a centred column about 640 px wide, with tokens from refined mockups.
   - `src/web/api.ts`: `fetch` with `AbortSignal.timeout(10000)`.
@@ -70,17 +70,17 @@ Sources: the functional design (`construction/u1-walking-skeleton/functional-des
     - Add flow: "Adding…", repeat presses ignored, clear the field and announce "Todo added" (BR6.5).
     - On an add timeout, reload the list and keep the text (BR6.4).
   - `src/web/main.ts` boots the page.
-- [ ] **Step 14 — Frontend: tests.** `src/web/app.test.ts` with happy-dom and a mocked `fetch`, about 8 tests:
+- [x] **Step 14 — Frontend: tests.** `src/web/app.test.ts` with happy-dom and a mocked `fetch`, about 8 tests:
   - Views: loading then list; empty message; load error then Try again.
   - Validation: empty text shows the inline error and sends nothing.
   - Add: success clears the field and announces; server error keeps the text; timeout reloads the list and keeps the text.
   - Rendering: `<script>` text shown literally; a done row shows "(done)"; labels present.
-- [ ] **Step 15 — Environment and build configuration.**
+- [x] **Step 15 — Environment and build configuration.**
   - `scripts/restart-check.mjs`: start the built service on a temp file and a free port, create a todo with an Origin header, SIGTERM, start again, and assert the todo is listed.
   - The `npm run verify` chain: typecheck, then lint and prettier check, then `vitest run --coverage` (perf excluded), then the perf test, then the build, then the restart check.
   - `.github/workflows/verify.yml`, as in cicd-pipeline.md.
   - `deploy/todo.service`, the optional systemd unit.
-- [ ] **Step 16 — Documentation and traceability.** `README.md`:
+- [x] **Step 16 — Documentation and traceability.** `README.md`:
   - How to run, the configuration variables and their defaults, `HOST=0.0.0.0` to share on the network, and the accepted no-sign-in risk.
   - curl usage needs an Origin header; one process per data file.
   - Backup by copying the file, rollback, and the systemd option.

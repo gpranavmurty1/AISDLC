@@ -1,0 +1,164 @@
+/* Tokens from inception/refined-mockups/design-system-mapping.md. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --width-column: 640px;
+  --color-text: #1a1a1a;
+  --color-muted: #595959;
+  --color-primary: #0b57d0;
+  --color-error: #b3261e;
+  --target-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The views set their own display, which would otherwise win over the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+header,
+main {
+  max-width: var(--width-column);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+h1 {
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+form {
+  margin-bottom: var(--space-4);
+}
+
+label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.add-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: var(--space-2);
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+button:disabled {
+  border-color: var(--color-muted);
+  background: #ffffff;
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.error-text {
+  margin: var(--space-1) 0 0;
+  color: var(--color-error);
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-error);
+  border-radius: 4px;
+  color: var(--color-error);
+}
+
+.error-banner p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+li input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.todo-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.done .todo-text {
+  text-decoration: line-through;
+}
+
+.done .todo-text,
+.done-word {
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

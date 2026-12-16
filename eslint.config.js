@@ -3,14 +3,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: [
-      "dist/",
-      "coverage/",
-      "node_modules/",
-      "data/",
-      "aidlc/",
-      ".claude/",
-    ],
+    ignores: ["dist/", "coverage/", "node_modules/", "data/", "aidlc/", ".claude/"],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
@@ -23,6 +16,8 @@ export default tseslint.config(
         setTimeout: "readonly",
         clearTimeout: "readonly",
         fetch: "readonly",
+        URL: "readonly",
+        AbortSignal: "readonly",
       },
     },
   },

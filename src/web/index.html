@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Team Todos</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Team Todos</h1>
+    </header>
+    <main>
+      <form id="add-todo-form" data-testid="add-todo-form" novalidate>
+        <label for="new-todo">New todo</label>
+        <div class="add-row">
+          <input
+            id="new-todo"
+            data-testid="add-todo-input"
+            type="text"
+            autocomplete="off"
+            aria-describedby="new-todo-error"
+            disabled
+          />
+          <button id="add-button" data-testid="add-todo-submit-button" type="submit" disabled>
+            Add
+          </button>
+        </div>
+        <p id="new-todo-error" class="error-text" hidden></p>
+      </form>
+
+      <p id="loading-view">Loading todos...</p>
+      <div id="load-error-view" class="error-banner" hidden>
+        <p id="load-error-message" role="alert"></p>
+        <button id="try-again-button" data-testid="load-error-try-again-button" type="button">
+          Try again
+        </button>
+      </div>
+      <p id="empty-view" hidden>No todos yet. Add the first one above.</p>
+      <ul id="todo-list" data-testid="todo-list" aria-label="Todos" hidden></ul>
+
+      <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

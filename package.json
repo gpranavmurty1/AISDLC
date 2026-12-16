@@ -1,0 +1,30 @@
+{
+  "name": "team-todos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared team todo list: a small Node.js service with a plain web page, storing todos in a local JSON file.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p src/web/tsconfig.json && node -e \"const fs = process.getBuiltinModule('node:fs'); for (const f of ['index.html', 'styles.css']) fs.copyFileSync('src/web/' + f, 'dist/web/' + f);\"",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "verify": "npm run typecheck && npm run lint && vitest run --coverage --exclude src/api/perf.test.ts && vitest run src/api/perf.test.ts && npm run build && node scripts/restart-check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

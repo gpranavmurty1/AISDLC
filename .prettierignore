@@ -1,0 +1,4 @@
+# The AI-DLC workspace and harness files are not application code.
+aidlc/
+.claude/
+package-lock.json

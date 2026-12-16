@@ -11,7 +11,7 @@ The walking skeleton runs end to end: the page lists and adds todos, the service
 | HTTP API | `src/api/server.ts`, `router.ts`, `body.ts`, `origin.ts`, `static.ts`, `errors.ts` |
 | Page | `src/web/index.html`, `styles.css`, `api.ts`, `app.ts`, `main.ts` |
 | Entry point | `src/main.ts`, `src/config.ts`, `src/log.ts` |
-| Tests | `*.test.ts` beside the code they test; `scripts/restart-check.mjs` |
+| Tests | `*.test.ts` beside the code they test; `scripts/restart-check.mjs`, `scripts/process-check.mjs` (with its helper `scripts/slow-save.mjs`) |
 | Setup | `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.build.json`, `src/web/tsconfig.json`, `vitest.config.ts`, `eslint.config.js`, `.prettierrc`, `.prettierignore`, four lines added to `.gitignore` |
 | Operations | `.github/workflows/verify.yml`, `deploy/todo.service`, `README.md` |
 
@@ -27,29 +27,43 @@ The walking skeleton runs end to end: the page lists and adds todos, the service
 
 ## Test results
 
-`npm run verify` was run to the end twice, once by the developer and once independently, and passed both times, on Node 26.
+`npm run verify` passed on Node 26 before the review, and again after the changes listed under "Changes after the review". The results below are from the latest run.
 
 | Check | Result |
 |---|---|
 | Type check, ESLint, Prettier | Pass |
-| Tests with coverage | 112 passed in 8 files |
+| Tests with coverage | 113 passed in 8 files |
 | Line coverage | 97.47% (floor 80%) |
-| Performance test, 200 todos | Pass; medians of 0.54 ms (list) and 8.94 ms (create) in the developer's separate run, limit 200 ms |
+| Performance test, 200 todos | Pass; medians of 0.54 ms (list) and 8.94 ms (create) in the developer's separate run before the review, limit 200 ms |
 | Build | Pass |
 | Restart check | Pass |
+| Process check (startup refusals, SIGTERM) | Pass, 6 checks |
 
 `src/main.ts` and `src/web/main.ts` are excluded from coverage, as the plan says.
 
 ## Not executed, or checked by hand only
 
 - **Node 22 and the GitHub workflow.** Neither has been run. The workflow runs on a pull request to `main` or a push to `main`.
-- **Startup refusals and shutdown (NFR6.4, NFR6.6, NFR6.7).** There is no automated test of the whole process. The parts have unit tests. The developer checked by hand that a bad PORT, a corrupt data file, a second copy and a port in use each exit with code 1, and that SIGTERM during 50 concurrent adds kept exactly the todos that had been answered with 201.
-- **Manual checks for the skeleton checkpoint.** Page speed on the internal network (NFR1.3, NFR1.4, AC1.2.4), the keyboard and screen reader pass (NFR3.1), 200% zoom, and a browser check (NFR9.1).
+- **Manual checks for the skeleton checkpoint.** Page speed on the internal network (NFR1.3, NFR1.4, AC1.2.4), the keyboard and screen reader pass (NFR3.1), 200% zoom, and a browser check (NFR9.1). `traceability.json` marks these IDs `Deferred` until they are done.
+
+## Changes after the review
+
+The review (`reviews/review-01.md`) was READY with five findings. The person asked for them to be fixed. These changes have not been reviewed independently.
+
+| Finding | Change |
+|---|---|
+| R-01 | Added `scripts/process-check.mjs` to `npm run verify`. It covers a bad PORT, a port in use, a corrupt data file, a second copy, and SIGTERM during a slow save and a stuck save. |
+| R-02 | `traceability.json` points at the tests that now exist, and marks the five IDs that wait for a manual check as `Deferred`. |
+| R-03 | Added a test for a 10,241-byte body, with Content-Length and chunked. |
+| R-04 | Corrected the page test setup in `unit-test-instructions.md`. |
+| R-05 | The minimum is now Node 22.13 in `package.json` and `README.md`. The build needs 22.3, and ESLint needs 22.13. |
+
+No service code in `src/` changed, only tests.
 
 ## Deviations from the plan
 
-- **`vitest.config.ts`** uses one Node configuration, and page tests name `happy-dom` in their first line. The `projects` setting ignores `--exclude`, so the performance test would have run inside the coverage run. `unit-test-instructions.md` still mentions `environmentMatchGlobs`, which Vitest has removed; its commands work as written.
-- **Test count.** 113 cases against about 40 planned, mostly from table-driven tests.
+- **`vitest.config.ts`** uses one Node configuration, and page tests name `happy-dom` in their first line. The `projects` setting ignores `--exclude`, so the performance test would have run inside the coverage run.
+- **Test count.** 114 cases against about 40 planned, mostly from table-driven tests.
 - **`deploy/todo.service`** sets `User=todo`, so the service does not run as root by default.
 
 ## Known limits

@@ -6,7 +6,7 @@ restart.
 
 ## Run it
 
-You need Node.js 22 or later.
+You need Node.js 22.13 or later.
 
 ```bash
 npm ci
@@ -105,12 +105,12 @@ The unit sets `HOST=0.0.0.0`, so it is reachable from the network.
 
 ## Develop
 
-| Command          | What it does                                                               |
-| ---------------- | -------------------------------------------------------------------------- |
-| `npm test`       | Runs all the tests                                                         |
-| `npm run lint`   | Checks lint rules and formatting                                           |
-| `npm run format` | Fixes formatting                                                           |
-| `npm run verify` | Type check, lint, tests with coverage, speed test, build and restart check |
+| Command          | What it does                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `npm test`       | Runs all the tests                                                                           |
+| `npm run lint`   | Checks lint rules and formatting                                                             |
+| `npm run format` | Fixes formatting                                                                             |
+| `npm run verify` | Type check, lint, tests with coverage, speed test, build, restart check and start/stop check |
 
 `npm run verify` must pass before a merge. It fails below 80% line coverage, or if listing or adding
 takes more than 200 ms (median) with 200 todos stored. Tests sit beside the code they test. A test
@@ -126,8 +126,8 @@ file for the page starts with `// @vitest-environment happy-dom`.
 
 ### Where each story is built
 
-| Story                            | Code                                                     | Tests                                                              |
-| -------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------ |
-| US1.1 Add a todo                 | `src/domain/`, `src/api/`, `src/web/app.ts`              | `todo.test.ts`, `todoDomain.test.ts`, `api.test.ts`, `app.test.ts` |
-| US1.2 See the shared list        | `src/domain/todoDomain.ts`, `src/api/`, `src/web/app.ts` | `todoDomain.test.ts`, `api.test.ts`, `perf.test.ts`, `app.test.ts` |
-| US1.6 Keep todos across restarts | `src/storage/`, `src/config.ts`, `src/main.ts`           | `fileStore.test.ts`, `lock.test.ts`, `scripts/restart-check.mjs`   |
+| Story                            | Code                                                     | Tests                                                                                         |
+| -------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| US1.1 Add a todo                 | `src/domain/`, `src/api/`, `src/web/app.ts`              | `todo.test.ts`, `todoDomain.test.ts`, `api.test.ts`, `app.test.ts`                            |
+| US1.2 See the shared list        | `src/domain/todoDomain.ts`, `src/api/`, `src/web/app.ts` | `todoDomain.test.ts`, `api.test.ts`, `perf.test.ts`, `app.test.ts`                            |
+| US1.6 Keep todos across restarts | `src/storage/`, `src/config.ts`, `src/main.ts`           | `fileStore.test.ts`, `lock.test.ts`, `scripts/restart-check.mjs`, `scripts/process-check.mjs` |

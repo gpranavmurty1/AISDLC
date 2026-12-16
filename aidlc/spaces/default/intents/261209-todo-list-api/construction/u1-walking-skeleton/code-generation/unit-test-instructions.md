@@ -2,7 +2,7 @@
 
 ## Test framework setup
 
-- Vitest with `@vitest/coverage-v8`, configured in `vitest.config.ts` at the repository root. Tests run in the node environment by default. Files under `src/web/` use `happy-dom` through `environmentMatchGlobs`.
+- Vitest with `@vitest/coverage-v8`, configured in `vitest.config.ts` at the repository root. Tests run in the node environment by default. A page test under `src/web/` uses `happy-dom` by starting with the line `// @vitest-environment happy-dom`.
 - Install once with `npm install` from the workspace root. No other setup is needed: tests create their own temp folders and start servers on port 0.
 
 ## How to run this Unit's tests
@@ -25,6 +25,12 @@ U1 restart check (NFR6.5), after a build:
 
 ```bash
 npm run build && node scripts/restart-check.mjs
+```
+
+U1 process check (NFR6.4, NFR6.6, NFR6.7), after a build. It starts the built service, makes it refuse bad starts, and sends SIGTERM during a save. `scripts/slow-save.mjs` slows the save down for the test:
+
+```bash
+npm run build && node scripts/process-check.mjs
 ```
 
 ## Expected coverage targets

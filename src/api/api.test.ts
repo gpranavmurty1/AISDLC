@@ -149,6 +149,18 @@ describe("body checks", () => {
     expectError(await post(body), 400, "TEXT_INVALID");
   });
 
+  test("a body of 10,241 bytes is 413, with Content-Length or chunked", async () => {
+    const body = JSON.stringify({ text: "a".repeat(10_241 - '{"text":""}'.length) });
+    expect(Buffer.byteLength(body)).toBe(10_241);
+    const headers = { ...sameOrigin(), ...JSON_TYPE, "Transfer-Encoding": "chunked" };
+    expectError(await post(body), 413, "BODY_TOO_LARGE");
+    expectError(
+      await send("POST", "/api/todos", { headers, chunks: [body] }),
+      413,
+      "BODY_TOO_LARGE",
+    );
+  });
+
   test.each([
     ["malformed JSON", '{"text":'],
     ["no body", ""],

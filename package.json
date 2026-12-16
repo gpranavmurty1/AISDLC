@@ -5,7 +5,7 @@
   "description": "Shared team todo list: a small Node.js service with a plain web page, storing todos in a local JSON file.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && tsc -p src/web/tsconfig.json && node -e \"const fs = process.getBuiltinModule('node:fs'); for (const f of ['index.html', 'styles.css']) fs.copyFileSync('src/web/' + f, 'dist/web/' + f);\"",
@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "verify": "npm run typecheck && npm run lint && vitest run --coverage --exclude src/api/perf.test.ts && vitest run src/api/perf.test.ts && npm run build && node scripts/restart-check.mjs"
+    "verify": "npm run typecheck && npm run lint && vitest run --coverage --exclude src/api/perf.test.ts && vitest run src/api/perf.test.ts && npm run build && node scripts/restart-check.mjs && node scripts/process-check.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

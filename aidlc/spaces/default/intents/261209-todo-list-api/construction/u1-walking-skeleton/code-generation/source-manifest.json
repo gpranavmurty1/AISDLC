@@ -16,6 +16,8 @@
     { "path": ".github/workflows/verify.yml" },
     { "path": "deploy/todo.service" },
     { "path": "scripts/restart-check.mjs" },
+    { "path": "scripts/process-check.mjs" },
+    { "path": "scripts/slow-save.mjs" },
     { "path": "src/config.ts" },
     { "path": "src/config.test.ts" },
     { "path": "src/log.ts" },

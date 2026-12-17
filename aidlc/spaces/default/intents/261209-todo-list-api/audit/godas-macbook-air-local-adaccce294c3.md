@@ -14593,3 +14593,57 @@
 **Context**: construction > build-and-test > test-results.md
 
 ---
+
+## Decision Recorded
+**Timestamp**: 2026-12-17T06:05:19Z
+**Event**: DECISION_RECORDED
+**Stage**: build-and-test
+**Decision**: Every test passes, but 6 targets are unverified: page speed on the internal network, a screen reader pass, and Chrome, Edge, Firefox and Safari. No code fix is needed or known. How would you like to proceed?
+**Options**: Accept failure,Abort
+**Question Id**: 87c0a029
+**Question Type**: stage-question
+**Question Chat**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question Shows**: sha256:4d993f987d2847e5637958efd8e9432e0a1a3086f7ba0769b88585f70e0cb163
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-17T06:05:51Z
+**Event**: HUMAN_TURN
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Origin**: person
+**Source**: picker
+**Picked**: ["Abort"]
+**Message Id**: f1a1addc
+**Open Questions**: 87c0a029
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-17T06:05:51Z
+**Event**: QUESTION_REPLIED
+**Session**: 63de6717-8d30-4ff1-a091-5170e92966cb
+**Question**: Every test passes, but 6 targets are unverified: page speed on the internal network, a screen reader pass, and Chrome, Edge, Firefox and Safari. No code fix is needed or known. How would you like to proceed?
+**Question Id**: 87c0a029
+**Reply**: Abort
+**Options**: ["Accept failure","Abort"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-17T06:05:54Z
+**Event**: QUESTION_ANSWERED
+**Stage**: build-and-test
+**Details**: Abort
+
+---
+
+## Workflow Parked
+**Timestamp**: 2026-12-17T06:05:55Z
+**Event**: WORKFLOW_PARKED
+**Stage**: build-and-test
+**Person Reply**: I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.\nAbort
+**Message Id**: f1a1addc
+**Message Ids**: b240ec9a,f1a1addc
+
+---

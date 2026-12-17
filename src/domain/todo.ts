@@ -23,8 +23,12 @@ export type Outcome =
 export type Refusal = Extract<Outcome, { kind: "textInvalid" | "notFound" | "todoDone" }>;
 export type Success = Extract<Outcome, { kind: "ok" }>;
 
-/** A change either refuses (nothing is saved) or gives the next list to save (BR3.1). */
-export type ChangeResult = { refused: Refusal } | { next: readonly Todo[]; outcome: Success };
+/**
+ * A change refuses, succeeds with nothing to change (BR7.5), or gives the next list to save
+ * (BR3.1). Only the last one saves.
+ */
+export type ChangeResult =
+  { refused: Refusal } | { unchanged: Success } | { next: readonly Todo[]; outcome: Success };
 
 export type TextCheck = { ok: true; text: string } | { ok: false; message: string };
 

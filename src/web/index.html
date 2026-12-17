@@ -23,12 +23,20 @@
             aria-describedby="new-todo-error"
             disabled
           />
-          <button id="add-button" data-testid="add-todo-submit-button" type="submit" disabled>
+          <button
+            id="add-button"
+            data-testid="add-todo-submit-button"
+            class="primary-button"
+            type="submit"
+            disabled
+          >
             Add
           </button>
         </div>
         <p id="new-todo-error" class="error-text" hidden></p>
       </form>
+
+      <div id="banner" data-testid="error-banner" class="error-banner" role="alert"></div>
 
       <p id="loading-view">Loading todos...</p>
       <div id="load-error-view" class="error-banner" hidden>
@@ -41,6 +49,30 @@
       <ul id="todo-list" data-testid="todo-list" aria-label="Todos" hidden></ul>
 
       <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+      <dialog
+        id="delete-dialog"
+        data-testid="delete-dialog"
+        aria-modal="true"
+        aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-text"
+      >
+        <h2 id="delete-dialog-title">Delete this todo?</h2>
+        <p id="delete-dialog-text"></p>
+        <div class="dialog-buttons">
+          <button id="delete-cancel-button" data-testid="delete-dialog-cancel-button" type="button">
+            Cancel
+          </button>
+          <button
+            id="delete-confirm-button"
+            data-testid="delete-dialog-confirm-button"
+            class="primary-button"
+            type="button"
+          >
+            Delete
+          </button>
+        </div>
+      </dialog>
     </main>
   </body>
 </html>

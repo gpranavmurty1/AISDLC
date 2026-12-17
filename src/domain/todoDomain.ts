@@ -54,9 +54,55 @@ export class TodoDomain {
     }, reportSaveFailure);
   }
 
+  /** BR7.1: marks a todo done in its place. Completing it again succeeds and changes nothing. */
+  complete(id: string, reportSaveFailure?: ReportSaveFailure): Promise<Outcome> {
+    return this.enqueue((list) => {
+      const todo = findTodo(list, id);
+      if (!todo) {
+        return { refused: { kind: "notFound" } };
+      }
+      if (todo.done) {
+        return { unchanged: { kind: "ok", todo } };
+      }
+      return replaceTodo(list, { ...todo, done: true });
+    }, reportSaveFailure);
+  }
+
+  /** BR7.2: replaces the text of a todo that isn't done. The order of the checks is fixed (BR2.3). */
+  edit(id: string, text: string, reportSaveFailure?: ReportSaveFailure): Promise<Outcome> {
+    return this.enqueue((list) => {
+      const todo = findTodo(list, id);
+      if (!todo) {
+        return { refused: { kind: "notFound" } };
+      }
+      if (todo.done) {
+        return { refused: { kind: "todoDone" } };
+      }
+      const check = normaliseText(text);
+      if (!check.ok) {
+        return { refused: { kind: "textInvalid", message: check.message } };
+      }
+      if (check.text === todo.text) {
+        return { unchanged: { kind: "ok", todo } };
+      }
+      return replaceTodo(list, { ...todo, text: check.text });
+    }, reportSaveFailure);
+  }
+
+  /** BR7.3: removes a todo, done or not. There is no undo. */
+  remove(id: string, reportSaveFailure?: ReportSaveFailure): Promise<Outcome> {
+    return this.enqueue((list) => {
+      if (!findTodo(list, id)) {
+        return { refused: { kind: "notFound" } };
+      }
+      return { next: list.filter((todo) => todo.id !== id), outcome: { kind: "ok" } };
+    }, reportSaveFailure);
+  }
+
   /**
-   * Runs a change when its turn comes and resolves once its list is saved. Rejects only if the
-   * change function itself throws, which is a programming error; the queue carries on either way.
+   * Runs a change when its turn comes and resolves once its new list, if it has one, is saved.
+   * Rejects only if the change function itself throws, which is a programming error; the queue
+   * carries on either way.
    */
   enqueue(change: Change, reportSaveFailure: ReportSaveFailure = () => {}): Promise<Outcome> {
     const fail = (cause: unknown): Outcome => {
@@ -106,6 +152,9 @@ export class TodoDomain {
     if ("refused" in result) {
       return result.refused;
     }
+    if ("unchanged" in result) {
+      return result.unchanged;
+    }
     try {
       await this.store.save(result.next);
     } catch (error) {
@@ -114,4 +163,17 @@ export class TodoDomain {
     this.todos = result.next;
     return result.outcome;
   }
+}
+
+/** BR7.4: an id is compared exactly and never checked for its format. */
+function findTodo(list: readonly Todo[], id: string): Todo | undefined {
+  return list.find((todo) => todo.id === id);
+}
+
+/** Puts a new object in the old one's place, so a failed save leaves the old list intact. */
+function replaceTodo(list: readonly Todo[], changed: Todo): ChangeResult {
+  return {
+    next: list.map((todo) => (todo.id === changed.id ? changed : todo)),
+    outcome: { kind: "ok", todo: changed },
+  };
 }

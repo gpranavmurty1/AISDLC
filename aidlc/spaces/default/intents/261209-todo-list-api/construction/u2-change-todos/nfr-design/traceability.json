@@ -1,0 +1,30 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-change-todos",
+  "upstream_ids": ["NFR1.5", "NFR1.6", "NFR2.5", "NFR2.6", "NFR3.2", "NFR3.3", "NFR4.3", "NFR4.4", "NFR5.9", "NFR5.10", "NFR5.11", "NFR5.12", "NFR5.13", "NFR6.8", "NFR6.9", "NFR6.10", "NFR6.11", "NFR6.12", "NFR7.6", "NFR7.7", "NFR7.8", "NFR8.2", "NFR9.2"],
+  "coverage": [
+    { "id": "NFR1.5", "status": "OK", "target": "performance-design.md: in-memory scan, one save per change; perf test medians" },
+    { "id": "NFR1.6", "status": "OK", "target": "performance-design.md: one row replaced or removed" },
+    { "id": "NFR2.5", "status": "OK", "target": "performance-design.md: rows built in one fragment, controls switched in one pass" },
+    { "id": "NFR2.6", "status": "OK", "target": "scalability-design.md: lookup on the change's turn in U1's queue; concurrency test" },
+    { "id": "NFR3.2", "status": "OK", "target": "logical-components.md: native dialog, alert banner, linked messages" },
+    { "id": "NFR3.3", "status": "OK", "target": "logical-components.md: focus table, caller decides focus after a reload" },
+    { "id": "NFR4.3", "status": "N/A", "target": "U1 requirement, only referred to by NFR4.4" },
+    { "id": "NFR4.4", "status": "OK", "target": "security-design.md: accepted risk, README" },
+    { "id": "NFR5.9", "status": "OK", "target": "security-design.md: origin check in the router before any handler" },
+    { "id": "NFR5.10", "status": "OK", "target": "security-design.md: split before decoding, id compared for equality only" },
+    { "id": "NFR5.11", "status": "OK", "target": "security-design.md: size-limited reader on all three endpoints" },
+    { "id": "NFR5.12", "status": "OK", "target": "security-design.md: TodoDomain checks on the change's turn" },
+    { "id": "NFR5.13", "status": "OK", "target": "security-design.md: textContent, value and setAttribute only" },
+    { "id": "NFR6.8", "status": "OK", "target": "reliability-design.md: answer after the save; extended restart check" },
+    { "id": "NFR6.9", "status": "OK", "target": "reliability-design.md: old list kept, todo objects never modified in place" },
+    { "id": "NFR6.10", "status": "OK", "target": "reliability-design.md: unchanged result skips the store" },
+    { "id": "NFR6.11", "status": "OK", "target": "reliability-design.md: open edit kept apart from the rows, banner outside the list views" },
+    { "id": "NFR6.12", "status": "OK", "target": "reliability-design.md: repeats" },
+    { "id": "NFR7.6", "status": "OK", "target": "observability-design.md: request line with the path as sent" },
+    { "id": "NFR7.7", "status": "OK", "target": "observability-design.md: reportSaveFailure passed to all three operations" },
+    { "id": "NFR7.8", "status": "OK", "target": "observability-design.md: allow-listed fields, no text in outcomes or errors" },
+    { "id": "NFR8.2", "status": "OK", "target": "logical-components.md: unchanged threshold and verify order" },
+    { "id": "NFR9.2", "status": "OK", "target": "logical-components.md: native dialog, manual browser check" }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-change-todos",
+  "upstream_ids": [
+    "AC1.3.1", "AC1.3.2", "AC1.3.3", "AC1.3.4", "AC1.3.5",
+    "AC1.4.1", "AC1.4.2", "AC1.4.3", "AC1.4.4", "AC1.4.5", "AC1.4.6",
+    "AC1.5.1", "AC1.5.2", "AC1.5.3", "AC1.5.4", "AC1.5.5"
+  ],
+  "coverage": [
+    { "id": "AC1.3.1", "status": "OK", "target": "BR7.1, BR8.1, BR9.6, BR9.12" },
+    { "id": "AC1.3.2", "status": "OK", "target": "BR7.1, BR7.5" },
+    { "id": "AC1.3.3", "status": "OK", "target": "BR7.1, BR9.6" },
+    { "id": "AC1.3.4", "status": "OK", "target": "BR7.4, BR9.9, BR9.11" },
+    { "id": "AC1.3.5", "status": "OK", "target": "BR8.1, BR9.6, BR9.11" },
+    { "id": "AC1.4.1", "status": "OK", "target": "BR7.2, BR8.1, BR9.2" },
+    { "id": "AC1.4.2", "status": "OK", "target": "BR9.2" },
+    { "id": "AC1.4.3", "status": "OK", "target": "BR7.2, BR9.3" },
+    { "id": "AC1.4.4", "status": "OK", "target": "BR7.2, BR8.1, BR9.6" },
+    { "id": "AC1.4.5", "status": "OK", "target": "BR7.5" },
+    { "id": "AC1.4.6", "status": "OK", "target": "BR7.4, BR9.4, BR9.11" },
+    { "id": "AC1.5.1", "status": "OK", "target": "BR9.7, BR9.12" },
+    { "id": "AC1.5.2", "status": "OK", "target": "BR7.3, BR8.1, BR9.7" },
+    { "id": "AC1.5.3", "status": "OK", "target": "BR9.7" },
+    { "id": "AC1.5.4", "status": "OK", "target": "BR7.3" },
+    { "id": "AC1.5.5", "status": "OK", "target": "BR7.4, BR9.9, BR9.11" }
+  ],
+  "reverse": [
+    { "id": "BR1.1", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR2.1", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR2.2", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR2.3", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR2.4", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR3.1", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR3.2", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR6.1", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR6.4", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR6.6", "status": "N/A", "target": "U1's rule, only referred to in U2's rules.md" },
+    { "id": "BR8.2", "status": "N/A", "target": "Request safety checks from NFR5; no acceptance criterion in U2's stories covers them" },
+    { "id": "BR9.1", "status": "N/A", "target": "The person's answer to functional-design Q1" },
+    { "id": "BR9.5", "status": "N/A", "target": "Keeps typed text (FR7.5) when a failed add reloads the list; follows from functional-design Q1" },
+    { "id": "BR9.8", "status": "N/A", "target": "FR7.5 for delete, and the person's answer to functional-design Q3" },
+    { "id": "BR9.10", "status": "N/A", "target": "Double-submit rule from interaction-spec.md, and FR8.1 on the page" }
+  ]
+}

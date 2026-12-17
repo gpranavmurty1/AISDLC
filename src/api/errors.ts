@@ -69,6 +69,11 @@ export function sendJson(
   res.end(content);
 }
 
+/** A success with nothing to say: 204 and no body. */
+export function sendNoContent(res: ServerResponse): void {
+  res.writeHead(204).end();
+}
+
 export function sendError(res: ServerResponse, error: ApiError): void {
   const { code, message } = error;
   sendJson(res, error.status, { error: { code, message } }, error.headers);

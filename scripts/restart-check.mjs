@@ -1,6 +1,7 @@
-// Proves the walking skeleton end to end (NFR6.5): starts the built service on a temporary data
-// file, adds a todo through the API, stops the service, starts it again and checks that the todo is
-// still listed. Run `npm run build` first. Exits 1 if anything is not as expected.
+// Proves the service end to end (NFR6.5, NFR6.8): starts the built service on a temporary data file,
+// adds four todos through the API, completes one, edits one and deletes one, stops the service,
+// starts it again and checks that the whole list is the same. Run `npm run build` first. Exits 1 if
+// anything is not as expected.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -29,15 +30,27 @@ try {
   assert.equal(script.status, 200, "the page's script is served");
   assert.deepEqual(await listTodos(), [], "a new data file starts with an empty list");
 
-  const created = await createTodo(`Survives a restart ${Date.now()}`);
+  const untouched = await createTodo(`Survives a restart ${Date.now()}`);
+  const toComplete = await createTodo("To complete");
+  const toEdit = await createTodo("To edit");
+  const toDelete = await createTodo("To delete");
+  const expected = [
+    untouched,
+    { ...toComplete, done: true },
+    { ...toEdit, text: "Edited before the restart" },
+  ];
+  await changeTodo("POST", `${toComplete.id}/complete`, 200);
+  await changeTodo("PATCH", toEdit.id, 200, { text: "Edited before the restart" });
+  await changeTodo("DELETE", toDelete.id, 204);
+  assert.deepEqual(await listTodos(), expected, "the changes are listed before the restart");
   await stopService();
   assert.deepEqual(await readdir(folder), ["todos.json"], "only the data file is left behind");
 
   await startService();
-  assert.deepEqual(await listTodos(), [created], "the todo is listed after the restart");
+  assert.deepEqual(await listTodos(), expected, "the whole list is the same after the restart");
   await stopService();
   console.log(
-    "Restart check passed: a todo added through the API is still listed after a restart.",
+    "Restart check passed: added, completed, edited and deleted todos are the same after a restart.",
   );
 } catch (error) {
   console.error("Restart check failed:", error);
@@ -93,6 +106,17 @@ async function createTodo(text) {
   const todo = await response.json();
   assert.equal(todo.text, text);
   return todo;
+}
+
+/** Completes, edits or deletes a todo, and checks the answer's status. */
+async function changeTodo(method, idAndAction, status, body) {
+  const response = await fetch(`${origin}/api/todos/${idAndAction}`, {
+    ...withLimit(),
+    method,
+    headers: { "Content-Type": "application/json", Origin: origin },
+    body: body && JSON.stringify(body),
+  });
+  assert.equal(response.status, status, `${method} answers ${status}`);
 }
 
 function withLimit() {

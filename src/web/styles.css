@@ -43,7 +43,12 @@ h1 {
   margin: var(--space-4) 0 var(--space-3);
 }
 
-form {
+h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+}
+
+#add-todo-form {
   margin-bottom: var(--space-4);
 }
 
@@ -52,7 +57,8 @@ label {
   margin-bottom: var(--space-1);
 }
 
-.add-row {
+.add-row,
+.edit-row {
   display: flex;
   gap: var(--space-2);
 }
@@ -80,12 +86,21 @@ button {
   cursor: pointer;
 }
 
-button[type="submit"] {
+button:hover {
+  background: #e8f0fe;
+}
+
+.primary-button {
   background: var(--color-primary);
   color: #ffffff;
 }
 
-button:disabled {
+.primary-button:hover {
+  background: #0842a0;
+}
+
+button:disabled,
+button[aria-disabled="true"] {
   border-color: var(--color-muted);
   background: #ffffff;
   color: var(--color-muted);
@@ -117,6 +132,18 @@ button:disabled {
   margin: 0;
 }
 
+#banner {
+  margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+/* Kept in the page while empty, so that screen readers announce it as soon as it is filled. */
+#banner:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 ul {
   margin: 0;
   padding: 0;
@@ -132,15 +159,36 @@ li {
   border-bottom: 1px solid #d9d9d9;
 }
 
-li input[type="checkbox"] {
+/* Long text wraps; the buttons stay on its last line and the box on its first. */
+li > button {
   flex: none;
+  align-self: flex-end;
+}
+
+.box-target {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  margin: 0;
+}
+
+li input[type="checkbox"] {
   width: 20px;
   height: 20px;
   margin: 0;
 }
 
-.todo-text {
+.todo-body,
+.editing form {
+  flex: 1;
   min-width: 0;
+}
+
+.todo-text {
   overflow-wrap: anywhere;
 }
 
@@ -151,6 +199,29 @@ li input[type="checkbox"] {
 .done .todo-text,
 .done-word {
   color: var(--color-muted);
+}
+
+dialog {
+  width: min(420px, calc(100% - 2 * var(--space-3)));
+  padding: var(--space-4);
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+#delete-dialog-text {
+  margin: 0 0 var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
 }
 
 .visually-hidden {

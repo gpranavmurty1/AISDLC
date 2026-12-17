@@ -33,6 +33,15 @@ export async function readTextInput(req: IncomingMessage): Promise<TextInput> {
   return { ok: true, text: value.text };
 }
 
+/**
+ * BR8.2: complete and delete need no body. One that is sent is ignored, unless it is over the size
+ * limit. Gives the error to answer with, if any.
+ */
+export async function checkBodySize(req: IncomingMessage): Promise<ApiError | undefined> {
+  const body = await readBody(req);
+  return body.ok ? undefined : body.error;
+}
+
 function readBody(req: IncomingMessage): Promise<RawBody> {
   if (Number(req.headers["content-length"] ?? 0) > MAX_BODY_BYTES) {
     req.resume();

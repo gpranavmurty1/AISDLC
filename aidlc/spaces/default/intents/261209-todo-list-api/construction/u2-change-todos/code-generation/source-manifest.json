@@ -1,0 +1,26 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-change-todos",
+  "version": 1,
+  "writes": [
+    { "path": "README.md" },
+    { "path": "scripts/restart-check.mjs" },
+    { "path": "src/api/api.test.ts" },
+    { "path": "src/api/body.ts" },
+    { "path": "src/api/errors.ts" },
+    { "path": "src/api/perf.test.ts" },
+    { "path": "src/api/router.ts" },
+    { "path": "src/domain/todo.ts" },
+    { "path": "src/domain/todoDomain.test.ts" },
+    { "path": "src/domain/todoDomain.ts" },
+    { "path": "src/web/api.ts" },
+    { "path": "src/web/app.test.ts" },
+    { "path": "src/web/app.ts" },
+    { "path": "src/web/deleteDialog.ts" },
+    { "path": "src/web/editFlow.ts" },
+    { "path": "src/web/index.html" },
+    { "path": "src/web/page.ts" },
+    { "path": "src/web/row.ts" },
+    { "path": "src/web/styles.css" }
+  ]
+}

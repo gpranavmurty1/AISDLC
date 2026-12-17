@@ -17,6 +17,8 @@ const MEDIAN_LIMIT_MS = 200;
 let folder: string;
 let server: Server;
 let origin: string;
+/** The seeded todos that aren't done and haven't been changed yet. */
+let openIds: string[];
 
 beforeAll(async () => {
   folder = await mkdtemp(path.join(tmpdir(), "todo-perf-"));
@@ -27,6 +29,7 @@ beforeAll(async () => {
     done: index % 2 === 0,
     createdAt: new Date().toISOString(),
   }));
+  openIds = todos.filter((todo) => !todo.done).map((todo) => todo.id);
   await writeFile(dataFile, JSON.stringify({ version: 1, todos }));
   server = createApiServer({
     todos: await TodoDomain.open(new FileStore(dataFile)),
@@ -48,6 +51,43 @@ async function list(): Promise<void> {
   const body = (await response.json()) as { todos: Todo[] };
   expect(response.status).toBe(200);
   expect(body.todos.length).toBeGreaterThanOrEqual(SEEDED_TODOS);
+}
+
+/** Each change takes a todo that no other call has touched, so every call really saves. */
+function nextOpenId(): string {
+  const id = openIds.shift();
+  if (!id) {
+    throw new Error("No todos left to change");
+  }
+  return id;
+}
+
+async function complete(): Promise<void> {
+  const response = await fetch(`${origin}/api/todos/${nextOpenId()}/complete`, {
+    method: "POST",
+    headers: { Origin: origin },
+  });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ done: true });
+}
+
+async function edit(): Promise<void> {
+  const text = "z".repeat(200);
+  const response = await fetch(`${origin}/api/todos/${nextOpenId()}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", Origin: origin },
+    body: JSON.stringify({ text }),
+  });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ text });
+}
+
+async function remove(): Promise<void> {
+  const response = await fetch(`${origin}/api/todos/${nextOpenId()}`, {
+    method: "DELETE",
+    headers: { Origin: origin },
+  });
+  expect(response.status).toBe(204);
 }
 
 async function create(): Promise<void> {
@@ -72,12 +112,23 @@ async function medianMs(call: () => Promise<void>): Promise<number> {
   return ((times[middle - 1] ?? NaN) + (times[middle] ?? NaN)) / 2;
 }
 
-test("with 200 todos stored, the median list and create take at most 200 ms", async () => {
+// One test, because the order matters: the creates leave 221 todos, so the deletes never take the
+// list below 200.
+test("with 200 todos stored, the median of each call takes at most 200 ms", async () => {
   await list();
   await create();
-  const listMs = await medianMs(list);
-  const createMs = await medianMs(create);
-  console.log(`median list ${listMs.toFixed(2)} ms, median create ${createMs.toFixed(2)} ms`);
-  expect(listMs).toBeLessThanOrEqual(MEDIAN_LIMIT_MS);
-  expect(createMs).toBeLessThanOrEqual(MEDIAN_LIMIT_MS);
+  const medians: Record<string, number> = {
+    list: await medianMs(list),
+    create: await medianMs(create),
+  };
+  for (const [name, call] of Object.entries({ complete, edit, delete: remove })) {
+    await call();
+    medians[name] = await medianMs(call);
+  }
+  await list();
+  const shown = Object.entries(medians).map(([name, ms]) => `${name} ${ms.toFixed(2)} ms`);
+  console.log(`medians: ${shown.join(", ")}`);
+  for (const [name, ms] of Object.entries(medians)) {
+    expect(ms, name).toBeLessThanOrEqual(MEDIAN_LIMIT_MS);
+  }
 });
